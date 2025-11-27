@@ -1,16 +1,18 @@
 @extends('layouts.app')
 
 @section('content')
-    <h2>Liste des Filières</h2>
+    <h2 class="mb-5">Liste des Filières</h2>
     
-    <a href="{{ route('filieres.create') }}" style="float: right; margin-bottom: 20px; padding: 8px 15px; background-color: green; color: white; text-decoration: none; border-radius: 4px;">
+    <a href="{{ route('filieres.create') }}" class="btn btn-primary mb-3" style="float: right;">
         Ajouter une Filière
     </a>
 
     @if ($filieres->isEmpty())
         <p>Aucune filière n'a été trouvée.</p>
     @else
-        <table border="1" width="100%" cellpadding="10" style="border-collapse: collapse;">
+    
+    
+        <table class="table table-bordered">
             <thead>
                 <tr style="background-color: #f2f2f2;">
                     <th>ID</th>
@@ -30,7 +32,7 @@
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" 
-                                        onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette filière ? (Interdit si étudiants)')"
+                                        onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette filière')"
                                         style="background-color: red; color: white; border: none; padding: 5px 10px; cursor: pointer;">
                                     Supprimer
                                 </button>

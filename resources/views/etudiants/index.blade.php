@@ -1,15 +1,17 @@
 @extends('layouts.app')
 
 @section('content')
-    <h2>Liste des Étudiants</h2>
-    <a href="{{ route('etudiants.create') }}" style="float: right; margin-bottom: 20px;">Inscrire un Étudiant</a>
+    <h2 class="mb-5">Liste des Étudiants</h2>
+    <a href="{{ route('etudiants.create') }}" class="btn btn-primary mb-3" style="float: right;">
+        Inscrire un Nouvel Étudiant
+    </a>
 
     @if ($etudiants->isEmpty())
         <p>Aucun étudiant n'a été trouvé.</p>
     @else
-        <table border="1" width="100%" cellpadding="10">
+        <table class="table table-bordered">
             <thead>
-                <tr>
+                <tr style="background-color: #f2f2f2;">
                     <th>ID</th>
                     <th>Nom</th>
                     <th>Email</th>
